@@ -1,0 +1,9 @@
+project: savantenvs/ESP8266_RTOS_SDK
+target: fuzz_protocomm_prov
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_protocomm_prov/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_protocomm_prov
+    libfuzzer: true
+    timeout: 5

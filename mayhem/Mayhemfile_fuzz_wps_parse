@@ -1,0 +1,9 @@
+project: savantenvs/ESP8266_RTOS_SDK
+target: fuzz_wps_parse
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_wps_parse/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_wps_parse
+    libfuzzer: true
+    timeout: 5

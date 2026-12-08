@@ -1,0 +1,11 @@
+# Upstream lwip AFL harness (components/lwip/test_afl_host/test_dns.c, MODE=dns): one packet on
+# stdin, handed to the lwip DNS resolver response parsing (lwip/src/core/dns.c dns_recv). Seeds are upstream's in_dns.
+project: savantenvs/ESP8266_RTOS_SDK
+target: dns_afl_test
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/dns_afl_test/testsuite
+cmds:
+  - cmd: /mayhem/dns_afl_test
+    afl: true
+    timeout: 10

@@ -1,0 +1,11 @@
+# Upstream lwip AFL harness (components/lwip/test_afl_host/test_dhcp_client.c, MODE=dhcp_client): one packet on
+# stdin, handed to the lwip DHCP client (lwip/src/core/ipv4/dhcp.c dhcp_recv). Seeds are upstream's in_dhcp_client.
+project: savantenvs/ESP8266_RTOS_SDK
+target: dhcp_client_afl_test
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/dhcp_client_afl_test/testsuite
+cmds:
+  - cmd: /mayhem/dhcp_client_afl_test
+    afl: true
+    timeout: 10

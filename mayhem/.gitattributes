@@ -1,0 +1,2 @@
+# seeds are raw bytes (HTTP needs CRLF): never normalize line endings
+* -text

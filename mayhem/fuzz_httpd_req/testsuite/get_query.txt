@@ -1,0 +1,5 @@
+GET /api?id=12&name=foo%20bar&ssid=x HTTP/1.1
+Host: example.com
+Cookie: a=b
+Authorization: Basic dXNlcjpwYXNz
+

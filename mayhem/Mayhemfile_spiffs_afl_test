@@ -1,0 +1,11 @@
+# Upstream SPIFFS AFL harness (components/spiffs/spiffs/FUZZING.md): reads a command script on
+# stdin and drives the SPIFFS API on an emulated flash.
+project: savantenvs/ESP8266_RTOS_SDK
+target: spiffs_afl_test
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/spiffs_afl_test/testsuite
+cmds:
+  - cmd: /mayhem/spiffs_afl_test -f afl_test
+    afl: true
+    timeout: 10

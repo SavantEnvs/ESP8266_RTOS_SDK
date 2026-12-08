@@ -1,0 +1,6 @@
+POST /upload HTTP/1.1
+Host: 192.168.4.1
+Content-Type: application/json
+Content-Length: 27
+
+{"ssid":"net","pass":"pw1"}

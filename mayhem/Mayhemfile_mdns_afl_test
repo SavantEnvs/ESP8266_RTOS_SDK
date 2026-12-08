@@ -1,0 +1,11 @@
+# Upstream mDNS AFL harness (components/mdns/test_afl_fuzz_host/test.c): one mDNS packet on
+# stdin, parsed by mdns_parse_packet() after the harness registers its services.
+project: savantenvs/ESP8266_RTOS_SDK
+target: mdns_afl_test
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mdns_afl_test/testsuite
+cmds:
+  - cmd: /mayhem/mdns_afl_test
+    afl: true
+    timeout: 10

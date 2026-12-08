@@ -1,0 +1,11 @@
+# Wi-Fi provisioning over protocomm with security1 (security1.c: Curve25519 ECDH, PoP, AES-CTR,
+# on the SDK's mbedtls): a sequence of [endpoint][len16][payload] requests on one session.
+project: savantenvs/ESP8266_RTOS_SDK
+target: fuzz_protocomm_sec1
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_protocomm_sec1/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_protocomm_sec1
+    libfuzzer: true
+    timeout: 10
